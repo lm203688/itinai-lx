@@ -1,0 +1,50 @@
+{
+  "name": "ItinAI",
+  "shortName": "ItinAI",
+  "tagline": "Local AI trip planner & budget",
+  "description": "Plan trips locally. Enter a destination, days, budget, and preferences; generate a day-by-day itinerary with cost estimates using your own Gemini key; edit it, then export CSV. No servers, no accounts, no telemetry.",
+  "theme": "#d97706",
+  "category": "Productivity",
+  "price": "14",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "doc",
+  "free": { "text": "Manual trip planning (up to 5/month) + AI generation (up to 20/month)", "aiLimit": "up to 20 AI generations per month" },
+  "pro": { "text": "Everything in Free, no monthly limits", "price": "$14 once" },
+  "features": [
+    "Destination + days + budget + preferences → day-by-day itinerary with cost estimates",
+    "Manual edit: add, remove, reorder activities per day",
+    "Per-activity cost tracking against your budget",
+    "CSV / JSON export in clean columns",
+    "IndexedDB local storage — zero upload",
+    "Installable PWA (Windows, macOS, Linux, Android, iOS browsers)"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "100% on-device (IndexedDB), zero upload" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
+    { "label": "Export", "value": "CSV + JSON" },
+    { "label": "Price", "value": "$14 one-time (Pro); Free tier with soft monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "ItinAI vs free itinerary apps",
+    "headers": ["ItinAI", "Free itinerary apps"],
+    "rows": [
+      ["$14 once", "Free with ads / subscription AI"],
+      ["100% local", "Cloud + account required"],
+      ["No region lock", "Region-restricted features"]
+    ]
+  },
+  "faq": [
+    { "q": "Where is my data stored?", "a": "On your device in IndexedDB. Nothing is uploaded." },
+    { "q": "Does it use AI?", "a": "Yes — itinerary generation with your own Gemini key. Requests go directly from your browser to Google; we are not in the middle." },
+    { "q": "Is there a free version?", "a": "Yes — manual trip planning (up to 5/month) and AI generation (up to 20/month) are free. Pro removes the limits." },
+    { "q": "What does Pro cost?", "a": "$14 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + local-first itinerary + no account.",
+  "keywords": ["trip planner", "itinerary", "travel planning", "budget", "local", "offline", "privacy", "ai itinerary"],
+  "jsonldType": "SoftwareApplication",
+  "social": "ItinAI: local AI trip planner with budget, $14 once, zero upload.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": []
+}
