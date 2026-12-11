@@ -45,8 +45,8 @@ export function makeTrips(config, ctx) {
   }
 
   async function add(rec) {
-    if (!manualLimit.canUse()) {
-      return { ok: false, error: 'Manual-entry limit reached for this month (up to ' + manualLimit.max + '). Pro removes the limit — coming soon.' };
+    if (!ctx.pro.isPro() && !manualLimit.canUse()) {
+      return { ok: false, error: 'Manual-entry limit reached for this month (up to ' + manualLimit.max + '). Pro removes the limit.' };
     }
     rec = Object.assign({ source: 'manual', createdAt: nowIso(), updatedAt: nowIso() }, rec);
     const id = await ctx.db.add('trips', rec);
@@ -59,8 +59,8 @@ export function makeTrips(config, ctx) {
 
   async function generate(input, opts) {
     opts = opts || {};
-    if (!aiLimit.canUse()) {
-      return { ok: false, error: 'AI generation limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit — coming soon.' };
+    if (!ctx.pro.isPro() && !aiLimit.canUse()) {
+      return { ok: false, error: 'AI generation limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit.' };
     }
     if (opts.mock) { aiLimit.recordUsage(); return { ok: true, data: MOCK_TRIP }; }
     const key = (ctx.settings && ctx.settings.getKey()) || '';
@@ -84,7 +84,7 @@ export function makeTrips(config, ctx) {
       '<div class="panel narrow">' +
         '<h2>Trip planner</h2>' +
         '<div class="row between"><p class="muted small" data-x="limits"></p>' +
-        '<button class="ghost" data-x="upgrade" disabled title="Paddle checkout is configured at release">Upgrade to Pro ($14) — coming soon</button></div>' +
+        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($14)</button></div>' +
       '</div>' +
       '<div class="panel narrow add-form">' +
         '<h3>Plan a trip</h3>' +
@@ -112,6 +112,8 @@ export function makeTrips(config, ctx) {
       '<div class="panel narrow"><h3>Saved trips</h3><div data-x="list"></div></div>';
 
     const q = (x) => el.querySelector('[data-x="' + x + '"]');
+    const upgradeBtn = el.querySelector('[data-x="upgrade"]');
+    if (upgradeBtn) upgradeBtn.addEventListener('click', () => ctx.pro && ctx.pro.openCheckout());
     let draft = { dayPlans: [] };
     const renderLimits = () => {
       q('limits').textContent = 'Free limits this month — manual: ' + manualLimit.remaining() + '/' + manualLimit.max +
